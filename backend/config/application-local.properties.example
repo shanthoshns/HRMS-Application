@@ -1,0 +1,29 @@
+# ============================================================================
+# LOCAL DEVELOPER SECRETS — TEMPLATE
+#
+# Copy this file to:   backend/config/application-local.properties
+# then fill in real values. That filename is gitignored; this .example is not.
+#
+#   cp config/application-local.properties.example config/application-local.properties
+#
+# Spring reads ./config/ automatically when the app starts with the working
+# directory set to backend/ (the default in IntelliJ and for mvn spring-boot:run).
+# Nothing here is compiled or packaged into the jar.
+# ============================================================================
+
+# ---- Database ----
+spring.datasource.username=postgres
+spring.datasource.password=CHANGE_ME
+
+# ---- JWT signing key (32+ random characters) ----
+# Generate one:  openssl rand -base64 48
+app.jwt.secret=CHANGE_ME_TO_A_LONG_RANDOM_STRING
+
+# ---- SMTP ----
+# Gmail: the username must be the exact account that generated the app password,
+# and the app password is 16 characters with no spaces.
+spring.mail.host=smtp.gmail.com
+spring.mail.port=587
+spring.mail.username=you@gmail.com
+spring.mail.password=your16charapppassword
+app.mail.from=you@gmail.com

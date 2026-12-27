@@ -1,0 +1,12 @@
+package com.meganar.hrms.repository;
+
+import com.meganar.hrms.entity.Announcement;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface AnnouncementRepository extends JpaRepository<Announcement, Long> {
+
+    List<Announcement> findAllByOrderByCreatedAtDescAnnouncementIdDesc(Pageable pageable);
+}

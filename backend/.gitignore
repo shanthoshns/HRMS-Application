@@ -1,0 +1,12 @@
+target/
+*.class
+.idea/
+*.iml
+.mvn/
+uploads/profile-images/*
+uploads/documents/*
+!uploads/profile-images/.gitkeep
+!uploads/documents/.gitkeep
+# Local secrets: real credentials live here, the .example template does not.
+application-local.properties
+config/application-local.properties

@@ -1,0 +1,42 @@
+INSERT INTO roles (name) VALUES ('ADMIN'), ('HR'), ('MANAGER'), ('EMPLOYEE'), ('TEAM_LEAD'), ('INTERN');
+
+INSERT INTO departments (name, head_name) VALUES
+    ('IT', 'riyas'),
+    ('HR', 'Vinayak'),
+    ('Sales', 'Sakthivel'),
+    ('Finance', 'Vijay'),
+    ('Marketing', 'Ajith');
+
+-- Admin login: admin@company.com / password: Admin@123
+-- password_hash below is a BCrypt hash placeholder generated at app startup via data seeding service instead;
+-- for manual seeding, replace with a real BCrypt hash before running in production.
+INSERT INTO users (email, password_hash, role_id, is_active)
+VALUES ('admin@company.com', '$2a$10$replace_with_real_bcrypt_hash', 1, true);
+
+INSERT INTO employees (full_name, email, phone, department_id, role_title, joining_date, basic_salary, status) VALUES
+    ('riyas', 'riyas@company.com', '+91 9876543210', 1, 'Team Lead', '2023-06-12', 85000, 'ACTIVE'),
+    ('Balaji', 'balaji@company.com', '+91 9876543211', 1, 'Employee', '2025-05-03', 65000, 'ACTIVE'),
+    ('Kumersh', 'kumersh@company.com', '+91 9876543212', 1, 'Manager', '2021-07-10', 70000, 'ACTIVE'),
+    ('Sabari', 'sabari@company.com', '+91 9876543213', 1, 'Intern', '2026-01-01', 6000, 'ACTIVE'),
+    ('VigneshKumar', 'vk@company.com', '+91 9876543214', 1, 'HR', '2023-09-12', 150000, 'ACTIVE'),
+    ('Dinesh', 'dinesh@company.com', '+91 9876543215', 3, 'HR', '2024-01-18', 150000, 'ACTIVE'),
+    ('Karthi', 'karthi@company.com', '+91 9876543216', 4, 'Employee', '2024-05-08', 50000, 'ACTIVE');
+
+UPDATE departments SET head_employee_id = (SELECT employee_id FROM employees WHERE email = 'riyas@company.com') WHERE name = 'IT';
+
+INSERT INTO leave_requests (employee_id, leave_type, from_date, to_date, reason, status) VALUES
+    ((SELECT employee_id FROM employees WHERE email='riyas@company.com'), 'Sick Leave', '2025-06-10', '2025-06-11', 'Fever', 'PENDING');
+
+INSERT INTO job_postings (title, department_id, job_type, description, status) VALUES
+    ('Senior React Developer', 1, 'Full-time', 'Build and maintain React applications.', 'OPEN'),
+    ('UX Designer', NULL, 'Full-time', 'Design user experiences.', 'OPEN'),
+    ('HR Executive', 2, 'Full-time', 'Handle HR operations.', 'CLOSED'),
+    ('Marketing Analyst', 5, 'Contract', 'Analyze marketing campaigns.', 'OPEN');
+
+INSERT INTO applicants (job_id, name, email, stage, applied_date) VALUES
+    ((SELECT job_id FROM job_postings WHERE title='Senior React Developer'), 'Rahul Sharma', 'rahul@mail.com', 'INTERVIEW', '2025-06-02'),
+    ((SELECT job_id FROM job_postings WHERE title='Senior React Developer'), 'Priya Nair', 'priya@mail.com', 'SCREENING', '2025-06-03'),
+    ((SELECT job_id FROM job_postings WHERE title='UX Designer'), 'Karan Mehta', 'karan@mail.com', 'APPLIED', '2025-06-04'),
+    ((SELECT job_id FROM job_postings WHERE title='Senior React Developer'), 'Anjali Das', 'anjali@mail.com', 'OFFER', '2025-06-01');
+
+-- (policy_documents intentionally left empty — the module starts with no documents)
